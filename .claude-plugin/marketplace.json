@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "muahib-skills",
+  "description": "Muahib Solutions' production skill pack for Claude Code — website cloning, pixel-accurate design rebuilds, WordPress page-builder CMS, modern CSS, and motion-graphics ad production.",
+  "owner": {
+    "name": "abdul977"
+  },
+  "plugins": [
+    {
+      "name": "muahib-skills",
+      "description": "Production agent skills for web cloning, pixel-accurate design rebuilds, WordPress page-builder CMS, modern CSS and motion-graphics ad production.",
+      "author": { "name": "abdul977" },
+      "source": "./",
+      "category": "development",
+      "homepage": "https://github.com/abdul977/muahib-skills"
+    }
+  ]
+}
