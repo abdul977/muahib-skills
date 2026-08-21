@@ -2,7 +2,7 @@
 
 Agent skills for [Claude Code](https://claude.com/claude-code) — the working toolkit behind Muahib Solutions' web, WordPress and video-ad production.
 
-These are real production skills, not demos. Each one encodes a pipeline that has shipped client work: cloning a live site so it renders fully offline, matching a design image to within a few pixels, building a client-editable WordPress page builder, or cutting raw footage into finished social ads.
+These are real production skills, not demos. Each one encodes a pipeline that has shipped client work: cloning a live site so it renders fully offline, matching a design image to within a few pixels, building a client-editable WordPress page builder, cutting raw footage into finished social ads, or running a fleet of agents over a codebase until it is genuinely shippable.
 
 ---
 
@@ -10,6 +10,7 @@ These are real production skills, not demos. Each one encodes a pipeline that ha
 
 | Skill | What it does |
 |---|---|
+| **[overseer](skills/overseer)** | Act as technical lead over a fleet of Claude Code agents to take a codebase from *mostly built* to *actually shippable*. Reconstructs the PRD, runs a read-only audit wave across every user journey, briefs builder agents with disjoint file ownership, then loops: browser-test as each real user, keep the build green, route defects back to the responsible agent, and hand over. Encodes the money/PII/authorization review, expand→migrate→contract migration safety, and 14 traps that each cost real hours. |
 | **[website-cloner](skills/website-cloner)** | Clone or mirror any live site so it renders fully offline — static, SPA (React/Vue/Angular), Framer, and multi-page WordPress (Elementor/Pagelayer/Divi). Downloads HTML + every CSS/JS/image/font, localises Google Fonts, rewrites paths to be offline-safe, serves it, then verifies every page renders with zero missing assets. Also ships a client intake brief, a Naira pricing model, a client-facing quote and a handover doc. |
 | **[design-to-pixel](skills/design-to-pixel)** | Rebuild a site from a reference image so it matches *measurably*. Measures the reference into a numeric spec (viewport, container width, section heights, type sizes, colours, radii, gaps), builds section by section, then measures the built DOM and diffs it against the reference until every delta is within a few pixels. |
 | **[wp-admin-panel-builder](skills/wp-admin-panel-builder)** | Build a standalone Elementor-like page builder with its own `/admin` editor, shipped as one self-contained WordPress plugin. 15+ blocks, tap/drag editing, per-block spacing/animation/typography, undo/redo, saved-section library, autosave recovery, global brand theme, page manager and version history. No wp-admin needed. |
@@ -58,6 +59,7 @@ Copy the single folder you want out of `skills/` into `~/.claude/skills/`. Every
 
 Most skills are pure Markdown and need nothing. The ones with scripts expect:
 
+- **overseer** — Claude Code CLI with background agents (`claude --bg`, `claude agents`); a browser tool for verification; the project's own typechecker and test runner
 - **website-cloner** — Python 3, `curl`, `wget`; Node for chunk extraction
 - **design-to-pixel** — Python 3 (Pillow) for reference measurement, Node/Playwright for DOM measurement
 - **video-ad-concept-editor**, **kinetic-motion-ad**, **motion-ad-studio** — `ffmpeg` on PATH
